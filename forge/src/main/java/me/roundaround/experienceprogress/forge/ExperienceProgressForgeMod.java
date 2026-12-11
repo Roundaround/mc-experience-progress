@@ -20,6 +20,7 @@ public final class ExperienceProgressForgeMod {
           ClientRegistries.DEBUG_SCREEN_ENTRY,
           helper -> ExperienceProgressClient.registerDebugEntries(helper::register)
       ));
+      ExperienceProgressForgeClient.init();
     }
 
     FMLClientSetupEvent.getBus(context.getModBusGroup())
