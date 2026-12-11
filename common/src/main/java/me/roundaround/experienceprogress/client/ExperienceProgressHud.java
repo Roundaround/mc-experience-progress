@@ -17,7 +17,7 @@ public final class ExperienceProgressHud {
 
     int experienceNeeded = minecraft.player.getXpNeededForNextLevel();
     float currentProgress = minecraft.player.experienceProgress;
-    int currentExperience = (int) (currentProgress * experienceNeeded);
+    int currentExperience = Math.round(currentProgress * experienceNeeded);
 
     int x = bar.left(minecraft.getWindow());
     int y = bar.top(minecraft.getWindow());
