@@ -3,7 +3,6 @@ package me.roundaround.experienceprogress.mixin;
 import com.mojang.datafixers.util.Pair;
 import me.roundaround.allay.api.MixinEnv;
 import me.roundaround.experienceprogress.client.ExperienceProgressClient;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -37,8 +36,8 @@ public abstract class GuiMixin {
                "(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
   )
   )
-  private void onDrawExperienceLevel(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
-    if (!this.minecraft.debugEntries.isCurrentlyEnabled(ExperienceProgressClient.DEBUG_HUD_ENTRY_IDENTIFIER) ||
+  private void onDrawExperienceLevel(GuiGraphicsExtractor context, CallbackInfo ci) {
+    if (!this.minecraft.debugEntries.isCurrentlyEnabled(ExperienceProgressClient.DEBUG_HUD_ENTRY) ||
         this.minecraft.player == null) {
       return;
     }

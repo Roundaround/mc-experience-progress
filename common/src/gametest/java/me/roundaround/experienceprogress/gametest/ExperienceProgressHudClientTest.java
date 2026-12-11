@@ -22,8 +22,8 @@ public class ExperienceProgressHudClientTest implements ClientTest {
       world.teleport(0.5, 65.0, 0.5);
 
       context.runOnClient((mc) -> {
-        if (!mc.debugEntries.isCurrentlyEnabled(ExperienceProgressClient.DEBUG_HUD_ENTRY_IDENTIFIER)) {
-          mc.debugEntries.toggleStatus(ExperienceProgressClient.DEBUG_HUD_ENTRY_IDENTIFIER);
+        if (!mc.debugEntries.isCurrentlyEnabled(ExperienceProgressClient.DEBUG_HUD_ENTRY)) {
+          mc.debugEntries.toggleStatus(ExperienceProgressClient.DEBUG_HUD_ENTRY);
         }
       });
 

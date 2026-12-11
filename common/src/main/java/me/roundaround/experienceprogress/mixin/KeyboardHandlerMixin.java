@@ -26,7 +26,7 @@ public abstract class KeyboardHandlerMixin {
   @Inject(method = "handleDebugKeys", at = @At(value = "TAIL"), cancellable = true)
   private void processExperienceProgressF3(KeyEvent input, CallbackInfoReturnable<Boolean> info) {
     if (ExperienceProgressClient.toggleKeyBinding.matches(input)) {
-      boolean state = this.minecraft.debugEntries.toggleStatus(ExperienceProgressClient.DEBUG_HUD_ENTRY_IDENTIFIER);
+      boolean state = this.minecraft.debugEntries.toggleStatus(ExperienceProgressClient.DEBUG_HUD_ENTRY);
       this.debugFeedbackComponent(Component.translatable(state ? "experienceprogress.on" : "experienceprogress.off"));
       info.setReturnValue(true);
     }
